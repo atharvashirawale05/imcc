@@ -16,7 +16,7 @@ class LinkedList:
         new_node.next=self.head
         self.head=new_node
     def insert_end(self,data):
-        new_node=Node(data)
+        new_node=Node(data)    
         if self.head is None:
             self.head=new_node
             return
