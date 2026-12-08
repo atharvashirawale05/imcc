@@ -35,7 +35,7 @@ class scll:
                 new_node.next=self.head
                 
                 return
-            temp=temp.head
+            temp=self.head 
             while temp.next != temp.head:
                 temp=temp.next
             new_node=self.head

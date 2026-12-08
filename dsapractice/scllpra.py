@@ -12,37 +12,91 @@ class scll:
             new_node.next=self.head
             return
         temp=self.head
-        while temp.next != self.head:
+        while temp.next!=self.head:
             temp=temp.next
         temp.next=new_node
         new_node.next=self.head
     def display(self):
+        if self.head is None:
+            print("list is name")
+            return
         temp=self.head
-        while temp:
+        while True:
             print(temp.data,end="->")
             temp=temp.next
-            if temp.next==self.head:
+            if temp==self.head:
                 break
-
         print("(head)")
+    def insert(self,data,pos):
+        new_node=Node(data)
+        if pos < 1:
+            print("invalid position")
+            return
+        if pos == 1:
+            if self.head is None:
+                self.head=new_node
+                new_node.next=self.head
+                return
+            temp=self.head
+            while temp.next!=self.head:
+                temp=temp.next
+            new_node.next=self.head
+            temp.next=new_node
+            self.head=new_node
+            return
+        temp=self.head
+        count=1
+        while count < pos - 1 and temp.next!=self.head:
+            temp=temp.next
+            count+=1
+        if count != pos-1:
+            print("invalid position")
+            return
+        new_node.next=temp.next
+        temp.next=new_node
     def search(self,key):
         if self.head is None:
             print("list is empty")
             return
-        pos=1
         temp=self.head
-        while temp:
-            if temp.data==key:
-                print(f"{key} found at position {pos}")
+        while True:
+            if temp.data == key:
+                print("found")
                 return
             temp=temp.next
-            pos += 1
-            if temp.next==self.head:
+            if temp == self.head:
                 break
-        print("value not found")
+        print("not found")
+    def delete(self,key):
+        if self.head is None:
+            print("list is empty")
+            return
+        if self.head.data==key:
+            if self.head.next==self.head:
+                self.head=None
+                return
+            temp=self.head
+            while temp.next != self.head:
+                temp=temp.next
+            self.head=self.head.next
+            temp.next=self.head
+        temp=self.head
+        while temp.next!=self.head and temp.next.data!=key:
+            temp=temp.next
+        if temp.next==self.head:
+            print("number not found")
+            return
+        temp.next=temp.next.next
+
+
+
 s1=scll()
-values=[10,20,456,67,97]
+values=[13,34,546,7,87]
 for value in values:
     s1.append(value)
-s1.display()        
-s1.search(10)
+s1.display()
+s1.insert(46,5)
+s1.display()
+s1.search(34)
+s1.delete(34)
+s1.display()

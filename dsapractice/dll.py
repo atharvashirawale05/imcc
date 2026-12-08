@@ -56,7 +56,7 @@ class DLL:
         if temp.next:
             temp.next.prev=new_node
         temp.next=new_node
-        
+         
 p1=DLL()
 p1.append(10)
 p1.append(20)

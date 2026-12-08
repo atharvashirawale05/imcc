@@ -50,6 +50,19 @@ class sll:
             temp=temp.next
             pos += 1
         print("no number found")
+    def delete(self,value):
+        if self.head is None:
+            print("list is empty")
+            return
+        if self.head == value:
+            self.head=self.head.next
+        temp=self.head
+        while temp.next and temp.next.data != value:
+            temp=temp.next
+        if temp.next is None:
+            print("invalid")
+            return
+        temp.next=temp.next.next
 l1=sll()
 n=int(input("enter number of elements:"))
 values=[]
