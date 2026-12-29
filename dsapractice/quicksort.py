@@ -7,7 +7,7 @@ class Sort:
         self.swaps = 0
 
     def quicksort(self, low, high):
-
+     
         if low < high:
 
             pivot = self.arr[high]
@@ -42,13 +42,7 @@ class Sort:
         print("Number of swaps:", self.swaps)
 
 
-arr = []
-
-n = int(input("Number of elements in array: "))
-
-for i in range(n):
-    element = int(input("Enter the element: "))
-    arr.append(element)
+arr = [28, 17, 44, 5, 10, 81, 11]
 
 obj = Sort(arr)
 obj.display()
