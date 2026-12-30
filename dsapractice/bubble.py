@@ -35,12 +35,9 @@ class sort:
                 high=mid-1
         print("not found")
 
-arr=[]
-n=int(input("number of elements in array:"))
-for i in range (n):
-    element=int(input("enter the elemnets:"))
-    arr.append(element)
-s1=sort(arr)
-s1.ls(9)
-s1.bubble()
-s1.bs(5)
+
+arr=[45,89,65,41,25,78,96,32,41,75,65]
+obj=sort(arr)
+obj.bubble()
+obj.ls(45)
+obj.bs(91)
