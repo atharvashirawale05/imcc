@@ -2,7 +2,7 @@ class student:
     count=0
     def __init__(self,name):
         self.name=name
-        student.count+=1
+        student.count += 1
         print("object created")
     def __del__(self):
         student.count -= 1
