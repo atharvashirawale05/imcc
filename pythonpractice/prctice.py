@@ -1,19 +1,34 @@
-import subprocess
 
-commands = [
-    ["git", "add", "."],
-    ["git", "commit", "-m", "Update backend and test APIs"],
-    ["git", "push", "origin", "atharva"]
-]
+# Daily Python Practice
+# Topic: Dictionary Operations
 
-for command in commands:
-    result = subprocess.run(command, capture_output=True, text=True)
+students = {
+    "Atharva": 85,
+    "Rahul": 78,
+    "Rohan": 92,
+    "Sneha": 88
+}
 
-    print(result.stdout)
-    print(result.stderr)
+# Display all students
+print("Student Marks:")
 
-    if result.returncode != 0:
-        print("Command failed:", " ".join(command))
-        break
+for name, marks in students.items():
+    print(f"{name}: {marks}")
 
-print("Git push process completed!")
+# Find the topper
+topper = max(students, key=students.get)
+
+print("\nTopper:", topper)
+print("Highest Marks:", students[topper])
+
+# Calculate average
+average = sum(students.values()) / len(students)
+
+print("Class Average:", average)
+
+# Find students scoring above 80
+print("\nStudents scoring above 80:")
+
+for name, marks in students.items():
+    if marks > 80:
+        print(name, marks)
